@@ -1,0 +1,11 @@
+# Chaque nuit à 2 h (heure du serveur, réglée sur Africa/Tunis). Si le serveur était éteint à 2 h,
+# la sauvegarde est faite à son redémarrage (Persistent).
+[Unit]
+Description=Gestion des dépenses : sauvegarde chaque nuit
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

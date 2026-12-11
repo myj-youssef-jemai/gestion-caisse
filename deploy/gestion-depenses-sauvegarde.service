@@ -1,0 +1,15 @@
+# Sauvegarde quotidienne de la base (lancée par gestion-depenses-sauvegarde.timer).
+[Unit]
+Description=Gestion des dépenses : sauvegarde quotidienne de la base
+
+[Service]
+Type=oneshot
+User=gestion
+Group=gestion
+WorkingDirectory=/opt/gestion-depenses
+EnvironmentFile=/etc/gestion-depenses/env
+ExecStart=/usr/bin/node scripts/backup.mjs
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true

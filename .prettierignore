@@ -1,0 +1,15 @@
+# Générés ou binaires
+.next/
+node_modules/
+package-lock.json
+drizzle/meta/
+public/
+next-env.d.ts
+
+# Hors dépôt
+data/
+demo/
+docs/
+e2e/.data/
+test-results/
+playwright-report/

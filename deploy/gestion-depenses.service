@@ -1,0 +1,25 @@
+# Site « Gestion des dépenses » : démarré avec le serveur, relancé automatiquement en cas d'arrêt.
+# Installé dans /etc/systemd/system/ (voir docs/installation-serveur.md).
+[Unit]
+Description=Gestion des dépenses (site)
+After=network.target
+
+[Service]
+Type=simple
+User=gestion
+Group=gestion
+WorkingDirectory=/opt/gestion-depenses
+EnvironmentFile=/etc/gestion-depenses/env
+# Écoute seulement en local : nginx reçoit les visiteurs (HTTPS) et transmet ici.
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=always
+RestartSec=5
+
+# Protections : pas d'élévation de droits, système en lecture seule sauf les dossiers de l'application.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
