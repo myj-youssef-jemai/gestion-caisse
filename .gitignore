@@ -38,6 +38,7 @@ next-env.d.ts
 
 # base locale
 /data/*.db*
+/data/backups/
 
 # tests de bout en bout
 /e2e/.data/
