@@ -14,6 +14,5 @@ export async function changePassword(_: PasswordState, formData: FormData): Prom
 
   const res = await changeOwnPassword(user.id, current, next);
   if (!res.ok) return { error: res.error, field: res.field };
-  if (user.mustChangePassword) redirect("/");
-  return { success: true };
+  redirect("/");
 }
